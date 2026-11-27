@@ -30,18 +30,26 @@ class Settings(BaseSettings):
     # Langfuse (observabilidade e prompts)
     # Chave pública: identifica o projeto no Langfuse (pode ser texto comum).
     langfuse_public_key: str | None = None
+
     # Chave secreta: SecretStr esconde o valor em print() e em mensagens de erro.
     langfuse_secret_key: SecretStr | None = None
+
     # Servidor do Langfuse (projeto criado nos EUA usa https://us.cloud.langfuse.com).
     langfuse_host: str = "https://cloud.langfuse.com"
 
     # Endereço da API, usado pelo front em Streamlit.
     # No computador é a API local; na nuvem, aponta para a API publicada no Render.
     api_url: str = "http://127.0.0.1:8000"
+
     # MongoDB
     # Estes são só valores PADRÃO: o valor real vem do .env (MONGO_URL e MONGO_BANCO)
     mongo_url: str = "mongodb://localhost:27017"
     mongo_banco: str = "finbot"
+    
+    # Dados de mercado
+    # Token da brapi.dev (opcional): sem ele, só alguns ativos funcionam.
+    brapi_token: SecretStr | None = None
+    max_passos_agente: int = 5  # guardrail: no máximo 5 voltas no loop de tools
     
     @property
     def modelo(self) -> str:
